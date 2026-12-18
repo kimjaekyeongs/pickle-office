@@ -443,9 +443,10 @@
   'use strict';
 
   /* ======================= 기본 데이터 ======================= */
-  var STORE_KEY = 'pickle-office-state-v1';
+  var STORE_KEY = 'pickle-office-state-v2';
   var FBURL_KEY = 'pickle-office-fb-url';
-  var FB_PATH = 'pickle-office/v1';
+  var FB_PATH = 'pickle-office/v2';
+  var DEFAULT_FB_URL = 'https://pickle-office-e42fd-default-rtdb.firebaseio.com';
 
   var ROOMS = [
     { id: 'work',    name: '작업실', emoji: '🖥️', sub: '각자 자리에서 업무를 봐요',      status: '업무 중' },
@@ -521,14 +522,14 @@
   function defaultState() {
     return {
       pickles: [
-        { id: 'p-day',    name: '데이',  jamo: 'ㅎ', color: '#7ec8e3', room: 'work',    status: '업무 중', role: '사용자 비서', bubble: '재경 님, 오늘 하루도 힘내세요!' },
-        { id: 'p-sodam',  name: '소담',  jamo: 'ㅅ', color: '#a8d5a2', room: 'work',    status: '업무 중', role: '서류 담당',   bubble: '신규 채용공고 정리 중이에요' },
-        { id: 'p-mimi',   name: '미미',  jamo: 'ㅁ', color: '#f5a9bc', room: 'meeting', status: '회의 중', role: '일정 담당',   bubble: '오늘 안건 세 개 정리했어요' },
-        { id: 'p-gureum', name: '구름',  jamo: 'ㄱ', color: '#c3aed6', room: 'lounge',  status: '휴식 중', role: '집사 도우미', bubble: '잠깐 커피 한 잔 ☕' }
+        { id: 'p-day',   name: '데이', jamo: 'ㅎ', color: '#7ec8e3', room: 'work',    status: '업무 중', role: '피클 비서 (구직·전화·일정)', bubble: '재경이 형, 오늘도 든든하게 챙겨 드릴게요!' },
+        { id: 'p-muse',  name: '뮤즈', jamo: 'ㅁ', color: '#c3aed6', room: 'meeting', status: '회의 중', role: '메타 AI (영상·인스타·홀수날)', bubble: '21일 동파 실수 편 준비 중이에요!' },
+        { id: 'p-insu',  name: '인수', jamo: 'ㅇ', color: '#a8d5a2', room: 'work',    status: '업무 중', role: '인스팅트 (짝수날 영상·문자)', bubble: '짝수 날 영상도 꼼꼼히 맞출게요!' }
       ],
       meetings: [
-        { id: 'm-1', text: '이번 주 일정 한 번에 점검하기', author: '미미', at: nowTime(), done: false },
-        { id: 'm-2', text: '구미 지역 새 채용공고 같이 보기', author: '데이', at: nowTime(), done: false }
+        { id: 'm-1', text: '12/21(월) [생활꿀팁] 보일러 외출 모드·동파 실수 3가지', author: '데이·뮤즈', at: nowTime(), done: false },
+        { id: 'm-2', text: '12/23(수) [피클 홍보] 63세 형의 실사용기', author: '데이', at: nowTime(), done: false },
+        { id: 'm-3', text: '짝수 날(20·22·24일) 영상 주제 겹치지 않게 조율', author: '인수', at: nowTime(), done: false }
       ]
     };
   }
@@ -1030,9 +1031,10 @@
 
   var savedUrl = null;
   try { savedUrl = localStorage.getItem(FBURL_KEY); } catch (e) {}
-  if (savedUrl) {
-    document.getElementById('fbUrl').value = savedUrl;
-    connectFirebase(savedUrl, true);
+  var initUrl = savedUrl || DEFAULT_FB_URL;
+  if (initUrl) {
+    document.getElementById('fbUrl').value = initUrl;
+    connectFirebase(initUrl, true);
   }
 })();
 </script>
